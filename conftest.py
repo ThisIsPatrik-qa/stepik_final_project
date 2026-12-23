@@ -26,6 +26,7 @@ def browser(request):
     if browser_name == "chrome":
         print("\nstart chrome browser for test..")
         options = Options()
+        options.page_load_strategy = "eager"
         options.add_experimental_option(
             "prefs", {"intl.accept_languages": user_language}
         )
@@ -33,12 +34,13 @@ def browser(request):
     elif browser_name == "firefox":
         print("\nstart firefox browser for test..")
         options_firefox = FirefoxOptions()
+        options_firefox.page_load_strategy = "eager"
         options_firefox.set_preference("intl.accept_languages", user_language)
         browser = webdriver.Firefox(options=options_firefox)
     else:
         raise pytest.UsageError("--browser_name should be chrome or firefox")
 
-    browser.implicitly_wait(5)
+    browser.implicitly_wait(10)
     yield browser
     print("\nquit browser..")
     browser.quit()
