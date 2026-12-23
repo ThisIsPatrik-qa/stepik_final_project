@@ -4,7 +4,7 @@ from .pages.product_page import ProductPage
 from .pages.login_page import LoginPage
 from .pages.basket_page import BasketPage
 
-BASE_URL = "http://pythonanywhere.com"
+BASE_URL = "http://selenium1py.pythonanywhere.com/catalogue/coders-at-work_207/"
 CITY_URL = BASE_URL.replace("/catalogue/coders-at-work_207/", "/en-gb/catalogue/the-city-and-the-stars_95/")
 LOGIN_URL = BASE_URL.replace("/catalogue/coders-at-work_207/", "/en-gb/accounts/login/")
 
